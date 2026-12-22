@@ -1,130 +1,41 @@
-# 🦁 Zoo Guide Agent
+# Zoo Guide Agent
 
-Zoo Guide Agent is a cloud-based AI assistant built on Google Cloud Platform (GCP) using Vertex AI.  
-It provides intelligent, interactive responses about zoo animals, exhibits, and visitor information while demonstrating secure cloud architecture and IAM best practices.
+A bilingual visitor guide with a browser UI, a FastAPI lookup service, optional Wikipedia summaries and a two-stage Google ADK researcher and formatter. The local guide runs offline in English and Hindi.
 
----
+**Demo Wildlife Park is fictional.** Its six species, three exhibit zones and local feeding schedule demonstrate the interface. These times are not visitor information for a real zoo. Replace zoo_guide/catalog.json with reviewed bilingual records before using it on site. Leave an unavailable time null. Wikipedia is used only for species background.
 
-## 🚀 Overview
+## Start locally
 
-This project showcases:
+From the repository root with Python 3.12 in a POSIX shell
 
-- 🤖 AI-powered responses using Vertex AI
-- 🔐 Secure authentication via Service Accounts
-- 🛡 IAM role management
-- ☁️ Cloud-native deployment principles
-- 📦 Modular and maintainable project structure
-
-The agent can answer questions about animals, habitats, conservation facts, and general zoo visitor guidance.
-
----
-
-## 🏗 Architecture
-
-User → Application Layer → Vertex AI → Response  
-                          ↑  
-                     Service Account (IAM secured)
-
----
-
-## 🛠 Tech Stack
-
-- Google Cloud Platform (GCP)
-- Vertex AI
-- IAM & Service Accounts
-- gcloud CLI
-- Python
-
----
-
-## ⚙️ Setup Instructions
-
-### 1️⃣ Set Project
-
-```bash
-gcloud config set project YOUR_PROJECT_ID
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest discover -v
+python main.py
 ```
 
-### 2️⃣ Create Service Account
+Open http://localhost:8080 or /docs. GET /health checks the process. Try these in another terminal
 
-```bash
-gcloud iam service-accounts create zoo-guide-sa \
-    --display-name="Zoo Guide Service Account"
+```sh
+curl -sS localhost:8080/query -H 'Content-Type: application/json' -d '{"query":"When do lions eat?"}'
+curl -sS localhost:8080/query -H 'Content-Type: application/json' -d '{"query":"हाथी कहाँ है?","language":"hi"}'
+curl -sS localhost:8080/query -H 'Content-Type: application/json' -d '{"query":"red panda","research":true}'
 ```
 
-### 3️⃣ Grant Vertex AI Access
+Use auto, en or hi for language. The local lookup matches catalog names and exhibit aliases. Try “all”, “Reptile House” or “tiger”. Unknown animals return found=false and the available names. Unpublished times stay unknown. The default mode shows facts and reference links without contacting Wikipedia. For one recognized species, research=true requests an English summary using only a fixed catalog page. Attribution links accompany results. If the request fails the local card still works. Request logs report match status and reference counts without user prompts.
 
-```bash
-gcloud projects add-iam-policy-binding YOUR_PROJECT_ID \
-    --member="serviceAccount:zoo-guide-sa@YOUR_PROJECT_ID.iam.gserviceaccount.com" \
-    --role="roles/aiplatform.user"
+## Optional Google ADK
+
+Install requirements-adk.txt and export the values in .env.example for your own Vertex AI project. Use Application Default Credentials with model access. Start `adk web .` and select zoo_guide. The researcher uses lookup_zoo for park records and research_species for biology. The formatter uses the research output. Model calls can incur charges and send prompts to the configured provider. Use the deterministic API for exact schedule lookups.
+
+## Container and Cloud Run
+
+```sh
+docker build -t zoo-guide .
+docker run --rm -p 127.0.0.1:8080:8080 zoo-guide
+gcloud run deploy zoo-guide --source . --region asia-south1 --no-allow-unauthenticated
 ```
 
-### 4️⃣ Authenticate
-
-```bash
-gcloud auth application-default login
-```
-
----
-
-## 🔐 Security
-
-- Follows the principle of least privilege
-- No hardcoded credentials
-- Secure service-to-service authentication
-- Uses IAM best practices
-
----
-
-## 📂 Project Structure
-
-```
-zoo_guide_agent/
-│
-├── main.py
-├── requirements.txt
-├── config/
-├── utils/
-└── README.md
-```
-
----
-
-## 💡 Example Queries
-
-- "Tell me about African elephants."
-- "What animals are in the reptile exhibit?"
-- "When is feeding time for lions?"
-
----
-
-## 🎯 Learning Objectives
-
-- Configure IAM roles in GCP
-- Create and manage service accounts
-- Integrate AI APIs securely
-- Debug gcloud CLI issues
-- Build production-style cloud applications
-
----
-
-## 🚧 Future Improvements
-
-- Web UI (Streamlit or Flask)
-- Deployment to Cloud Run
-- Cloud Logging integration
-- CI/CD pipeline
-- Multi-language support
-
----
-
-## 🤝 Contributing
-
-Pull requests are welcome. For major changes, please open an issue first to discuss improvements.
-
----
-
-## 📜 License
-
-This project is for educational and demonstration purposes.
+Use a billing-enabled project, authenticated proxy and least-privilege service identity. Cloud Run collects stdout and stderr logs. Keep private by default. Never commit .env or credential files. The base container runs the lookup API without cloud credentials. After deployment verify the health route, a Hindi query and a missing feeding time. The original screenshots and recording in Docs show the earlier prototype.

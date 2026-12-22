@@ -1,0 +1,12 @@
+{
+  "en": "Demo Wildlife Park · fictional schedule · local time",
+  "hi": "डेमो वन्यजीव पार्क · काल्पनिक समय सारणी · स्थानीय समय",
+  "animals": [
+    {"aliases":["african elephant","elephant","हाथी"],"en":["African elephant","Savanna","Uses its trunk to smell, drink and pick up food."],"hi":["अफ्रीकी हाथी","सवाना","अपनी सूँड़ से गंध पहचानता है, पानी पीता है और भोजन उठाता है।"],"feeding":"10:30","page":"African_elephant"},
+    {"aliases":["lion","शेर"],"en":["Lion","Savanna","Lions live in social groups called prides."],"hi":["शेर","सवाना","शेर समूहों में रहते हैं जिन्हें प्राइड कहा जाता है।"],"feeding":"15:00","page":"Lion"},
+    {"aliases":["bengal tiger","tiger","बाघ"],"en":["Bengal tiger","Forest","Tigers use their stripes as camouflage."],"hi":["बंगाल टाइगर","वन","बाघ की धारियाँ उसे छिपने में मदद करती हैं।"],"feeding":null,"page":"Bengal_tiger"},
+    {"aliases":["indian python","python","अजगर"],"en":["Indian python","Reptile House","This nonvenomous snake constricts its prey."],"hi":["भारतीय अजगर","सरीसृप गृह","यह विषहीन साँप शिकार को जकड़ता है।"],"feeding":null,"page":"Indian_python"},
+    {"aliases":["gharial","घड़ियाल"],"en":["Gharial","Reptile House","Its long, narrow snout helps it catch fish."],"hi":["घड़ियाल","सरीसृप गृह","इसकी लंबी, पतली थूथन मछलियाँ पकड़ने में मदद करती है।"],"feeding":"11:00","page":"Gharial"},
+    {"aliases":["red panda","लाल पांडा"],"en":["Red panda","Forest","Red pandas mainly eat bamboo."],"hi":["लाल पांडा","वन","लाल पांडा मुख्य रूप से बाँस खाता है।"],"feeding":"14:00","page":"Red_panda"}
+  ]
+}
